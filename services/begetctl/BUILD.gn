@@ -19,6 +19,7 @@ ohos_executable("begetctl") {
     "main.c",
     "misc_daemon.cpp",
     "param_cmd.c",
+    "parse_param_wait_u32.cpp",
     "service_control.c",
   ]
 

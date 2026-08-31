@@ -40,6 +40,7 @@ ohos_unittest("init_ut") {
     "//base/startup/init_lite/interfaces/innerkits/reboot/init_reboot_innerkits.c",
     "//base/startup/init_lite/interfaces/innerkits/socket/init_socket.c",
     "//base/startup/init_lite/services/begetctl/param_cmd.c",
+    "//base/startup/init_lite/services/begetctl/parse_param_wait_u32.cpp",
     "//base/startup/init_lite/services/init/adapter/init_adapter.c",
     "//base/startup/init_lite/services/init/init_capability.c",
     "//base/startup/init_lite/services/init/init_common_cmds.c",
