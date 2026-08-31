@@ -20,6 +20,7 @@
 #include "param_utils.h"
 #include "sys_param.h"
 #include "begetctl.h"
+#include "parse_param_wait_u32.h"
 
 #define USAGE_INFO_PARAM_GET "param get [key]"
 #define USAGE_INFO_PARAM_SET "param set key value"
@@ -96,7 +97,10 @@ static void ExeuteCmdParamWait(int argc, char *argv[], int start)
         value = argv[start + 1];
     }
     if (argc > (start + WAIT_TIMEOUT_INDEX)) {
-        timeout = atol(argv[start + WAIT_TIMEOUT_INDEX]);
+        if (!ParseParamWaitU32(argv[start + WAIT_TIMEOUT_INDEX], &timeout)) {
+            printf("Invalid timeout \"%s\"\n", argv[start + WAIT_TIMEOUT_INDEX]);
+            return;
+        }
     }
     int ret = SystemWaitParameter(argv[start], value, timeout);
     if (ret == 0) {
